@@ -4,7 +4,21 @@ A lightweight Windows overlay that transcribes German speech from Discord and sh
 
 Dolmetscher captures **only Discord's audio output** using Windows process loopback (WASAPI), converts German speech to text, and translates it into Turkish in real time. Audio is speech-gated: while idle or waiting for someone to speak, nothing is transmitted to any API.
 
-> Status: Windows x64 desktop app (WPF, .NET 8). The application code targets the Discord desktop client.
+> Status: Windows x64 desktop app (WPF, .NET 8) with a native macOS port in [`macos/`](macos/README.md). The application code targets the Discord desktop client.
+
+## macOS
+
+A native Swift/SwiftUI menu-bar port lives in [`macos/`](macos/README.md). It builds with the Command Line Tools Swift toolchain (no Xcode or .NET required), uses CoreAudio process taps for Discord-only audio capture, stores API keys in macOS Keychain, defaults to German → Turkish with selectable source/target languages in Settings, and includes automated tests plus a smoke check:
+
+```bash
+cd macos
+swift test
+./scripts/build-app.sh
+./scripts/verify.sh   # tests + build + self-test + smoke check
+open build/Dolmetscher.app
+```
+
+See [`macos/README.md`](macos/README.md) for permissions, hotkeys, provider setup, and manual live verification steps.
 
 ## Download
 
