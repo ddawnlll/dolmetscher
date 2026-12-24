@@ -208,7 +208,7 @@ public sealed class PipelineCoordinator : IDisposable
             }
         };
 
-        scribe.PartialTranscript += (text, _, _) =>
+        scribe.PartialTranscript += (text, language, turnProbability, timestampMs) =>
         {
             if (ct.IsCancellationRequested || string.IsNullOrWhiteSpace(text)) return;
             var trimmed = text.Trim();
@@ -249,12 +249,12 @@ public sealed class PipelineCoordinator : IDisposable
                             return;
 
                         string translated;
-                        if (!TranslationProviderFactory.TryGetCached(cfg.TranslationProvider, trimmed, out translated!))
+                        if (!TranslationProviderFactory.TryGetCached(cfg.TranslationProvider, "de", "tr", trimmed, out translated!))
                         {
                             var provider = TranslationProviderFactory.Create(cfg);
                             translated = await provider.TranslateGermanToTurkishAsync(trimmed, pToken).ConfigureAwait(false);
                             if (!string.IsNullOrWhiteSpace(translated))
-                                TranslationProviderFactory.PutCached(cfg.TranslationProvider, trimmed, translated);
+                                TranslationProviderFactory.PutCached(cfg.TranslationProvider, "de", "tr", trimmed, translated);
                         }
 
                         if (!pToken.IsCancellationRequested && !string.IsNullOrWhiteSpace(translated))
@@ -269,7 +269,7 @@ public sealed class PipelineCoordinator : IDisposable
             }
         };
 
-        scribe.CommittedTranscript += (text, tsMs) =>
+        scribe.CommittedTranscript += (text, language, tsMs) =>
         {
             if (ct.IsCancellationRequested || string.IsNullOrWhiteSpace(text)) return;
             var trimmed = text.Trim();
@@ -313,12 +313,12 @@ public sealed class PipelineCoordinator : IDisposable
                     lock (_stateLock) cfg = _settings;
                     var sw = Stopwatch.StartNew();
                     string translated;
-                    if (!TranslationProviderFactory.TryGetCached(cfg.TranslationProvider, job.GermanText, out translated!))
+                    if (!TranslationProviderFactory.TryGetCached(cfg.TranslationProvider, "de", "tr", job.GermanText, out translated!))
                     {
                         var provider = TranslationProviderFactory.Create(cfg);
                         translated = await provider.TranslateGermanToTurkishAsync(job.GermanText, ct).ConfigureAwait(false);
                         if (!string.IsNullOrWhiteSpace(translated))
-                            TranslationProviderFactory.PutCached(cfg.TranslationProvider, job.GermanText, translated);
+                            TranslationProviderFactory.PutCached(cfg.TranslationProvider, "de", "tr", job.GermanText, translated);
                         _budget.RecordTranslation(job.GermanText.Length, cfg.TranslationProvider);
                     }
                     sw.Stop();
@@ -442,11 +442,13 @@ public sealed class PipelineCoordinator : IDisposable
                     {
                         string strategy;
                         double vadSec;
+                        bool autoBidirectional;
                         TranslationProviderKind providerKind;
                         lock (_stateLock)
                         {
                             strategy = _settings.CommitStrategy;
                             vadSec = _settings.VadSilenceThresholdSecs;
+                            autoBidirectional = _settings.AutoBidirectional;
                             providerKind = _settings.TranslationProvider;
                         }
                         _ = TranslationProviderFactory.WarmUpAsync(providerKind, ct);
@@ -468,6 +470,7 @@ public sealed class PipelineCoordinator : IDisposable
                             sttKeyProvider,
                             strategy,
                             vadSec,
+                            autoBidirectional,
                             reader,
                             sToken), sToken);
                     }

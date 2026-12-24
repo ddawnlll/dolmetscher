@@ -268,7 +268,7 @@ public partial class App : Application
                     Log($"E2E SessionStarted: sid={sid} model={model} at {sw.ElapsedMilliseconds}ms");
                     readyTcs.TrySetResult(true);
                 };
-                scribe.PartialTranscript += (txt, prob, _) =>
+                scribe.PartialTranscript += (txt, language, prob, tsMs) =>
                 {
                     if (!firstPartialMs.HasValue && !string.IsNullOrWhiteSpace(txt))
                     {
@@ -276,7 +276,7 @@ public partial class App : Application
                         Log($"E2E FirstPartial at {firstPartialMs}ms: '{txt}' (turnProb={prob})");
                     }
                 };
-                scribe.CommittedTranscript += (txt, tsMs) =>
+                scribe.CommittedTranscript += (txt, language, tsMs) =>
                 {
                     committedMs = sw.ElapsedMilliseconds;
                     committedGerman = txt;
@@ -305,6 +305,7 @@ public partial class App : Application
                     () => CredentialStore.Read(CredentialStore.ElevenLabsTarget),
                     "turn_prediction",
                     settings.VadSilenceThresholdSecs,
+                    settings.AutoBidirectional,
                     audioCh.Reader,
                     runCts.Token);
 
