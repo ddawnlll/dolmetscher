@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleExecutable</key>
+    <string>Dolmetscher</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.ddawnlll.dolmetscher.macos</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>Dolmetscher</string>
+    <key>CFBundleDisplayName</key>
+    <string>Dolmetscher</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.0.0</string>
+    <key>CFBundleVersion</key>
+    <string>1</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>14.2</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSPrincipalClass</key>
+    <string>NSApplication</string>
+    <key>NSAudioCaptureUsageDescription</key>
+    <string>Dolmetscher captures Discord's audio output so it can transcribe German speech and show a live Turkish translation.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Dolmetscher does not record your microphone; this entry is only present for macOS audio-capture compatibility.</string>
+</dict>
+</plist>
