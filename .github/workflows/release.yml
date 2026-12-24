@@ -1,0 +1,79 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build and publish win-x64 release
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+
+      - name: Publish self-contained single-file executable
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $version = $tag.TrimStart("v")
+          dotnet publish Dolmetscher.csproj `
+            --configuration Release `
+            --runtime win-x64 `
+            --self-contained true `
+            -p:PublishSingleFile=true `
+            -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:DebugType=None `
+            -p:DebugSymbols=false `
+            -p:Version=$version `
+            --output publish/release
+
+          if (-not (Test-Path "publish/release/Dolmetscher.exe")) {
+            throw "Expected publish/release/Dolmetscher.exe was not produced."
+          }
+
+      - name: Package release assets
+        shell: pwsh
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $zipName = "Dolmetscher-$tag-win-x64.zip"
+          New-Item -ItemType Directory -Force -Path release-assets | Out-Null
+
+          Compress-Archive -Path publish/release/* -DestinationPath "release-assets/$zipName" -Force
+
+          $hash = (Get-FileHash "release-assets/$zipName" -Algorithm SHA256).Hash.ToLowerInvariant()
+          "$hash  $zipName" | Set-Content -Path "release-assets/$zipName.sha256" -Encoding ascii
+
+          Get-ChildItem release-assets | Format-Table Name, Length
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Dolmetscher-${{ github.ref_name }}-win-x64
+          path: release-assets/*
+          if-no-files-found: error
+
+      - name: Create GitHub release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $zipName = "Dolmetscher-$tag-win-x64.zip"
+          gh release create "$tag" `
+            "release-assets/$zipName" `
+            "release-assets/$zipName.sha256" `
+            --title "Dolmetscher $tag" `
+            --generate-notes `
+            --verify-tag `
+            --latest

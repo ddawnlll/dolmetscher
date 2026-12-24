@@ -1,0 +1,149 @@
+<Window x:Class="Dolmetscher.UI.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dolmetscher Settings"
+        Width="520"
+        Height="700"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="CanMinimize"
+        Background="#11141B"
+        Foreground="#E2E8F0"
+        FontFamily="Segoe UI"
+        FontSize="13">
+    <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="18,14">
+        <StackPanel>
+            <TextBlock Text="Dolmetscher" FontSize="19" FontWeight="SemiBold" Foreground="#F8FAFC" />
+            <TextBlock x:Name="RuntimeInfoText" Text="Model: scribe_v3_live · Discord-only WASAPI loopback" FontSize="12" Foreground="#94A3B8" Margin="0,2,0,14" />
+
+            <!-- Credentials (Windows Credential Manager) -->
+            <TextBlock Text="API CREDENTIALS (WINDOWS CREDENTIAL MANAGER)" FontSize="11" FontWeight="SemiBold" Foreground="#93C5FD" Margin="0,0,0,6" />
+            <Border Background="#181D27" BorderBrush="#263042" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="145" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="68" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Deepgram Key" VerticalAlignment="Center" Margin="0,0,8,8" />
+                    <PasswordBox x:Name="DeepgramBox" Grid.Row="0" Grid.Column="1" Background="#0E1117" Foreground="#F8FAFC" BorderBrush="#334155" Padding="6,4" Margin="0,0,8,8" />
+                    <TextBlock x:Name="DeepgramBadge" Grid.Row="0" Grid.Column="2" VerticalAlignment="Center" FontSize="11" Foreground="#94A3B8" Margin="0,0,0,8" />
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Groq Key (Free)" VerticalAlignment="Center" Margin="0,0,8,8" />
+                    <PasswordBox x:Name="GroqBox" Grid.Row="1" Grid.Column="1" Background="#0E1117" Foreground="#F8FAFC" BorderBrush="#334155" Padding="6,4" Margin="0,0,8,8" />
+                    <TextBlock x:Name="GroqBadge" Grid.Row="1" Grid.Column="2" VerticalAlignment="Center" FontSize="11" Foreground="#94A3B8" Margin="0,0,0,8" />
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="ElevenLabs Key" VerticalAlignment="Center" Margin="0,0,8,8" />
+                    <PasswordBox x:Name="ElevenLabsBox" Grid.Row="2" Grid.Column="1" Background="#0E1117" Foreground="#F8FAFC" BorderBrush="#334155" Padding="6,4" Margin="0,0,8,8" />
+                    <TextBlock x:Name="ElevenLabsBadge" Grid.Row="2" Grid.Column="2" VerticalAlignment="Center" FontSize="11" Foreground="#94A3B8" Margin="0,0,0,8" />
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="Google Cloud Key" VerticalAlignment="Center" Margin="0,0,8,8" />
+                    <PasswordBox x:Name="GoogleBox" Grid.Row="3" Grid.Column="1" Background="#0E1117" Foreground="#F8FAFC" BorderBrush="#334155" Padding="6,4" Margin="0,0,8,8" />
+                    <TextBlock x:Name="GoogleBadge" Grid.Row="3" Grid.Column="2" VerticalAlignment="Center" FontSize="11" Foreground="#94A3B8" Margin="0,0,0,8" />
+
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="DeepL Key" VerticalAlignment="Center" Margin="0,0,8,8" />
+                    <PasswordBox x:Name="DeepLBox" Grid.Row="4" Grid.Column="1" Background="#0E1117" Foreground="#F8FAFC" BorderBrush="#334155" Padding="6,4" Margin="0,0,8,8" />
+                    <TextBlock x:Name="DeepLBadge" Grid.Row="4" Grid.Column="2" VerticalAlignment="Center" FontSize="11" Foreground="#94A3B8" Margin="0,0,0,8" />
+
+                    <TextBlock Grid.Row="5" Grid.Column="0" Text="OpenAI Key" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <PasswordBox x:Name="OpenAiBox" Grid.Row="5" Grid.Column="1" Background="#0E1117" Foreground="#F8FAFC" BorderBrush="#334155" Padding="6,4" Margin="0,0,8,0" />
+                    <TextBlock x:Name="OpenAiBadge" Grid.Row="5" Grid.Column="2" VerticalAlignment="Center" FontSize="11" Foreground="#94A3B8" />
+                </Grid>
+            </Border>
+
+            <!-- Transcription & Translation -->
+            <TextBlock Text="TRANSCRIPTION &amp; TRANSLATION" FontSize="11" FontWeight="SemiBold" Foreground="#93C5FD" Margin="0,0,0,6" />
+            <Border Background="#181D27" BorderBrush="#263042" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="165" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="STT Provider" VerticalAlignment="Center" Margin="0,0,8,8" />
+                    <ComboBox x:Name="SttProviderCombo" Grid.Row="0" Grid.Column="1" Margin="0,0,0,8" Padding="6,4">
+                        <ComboBoxItem Content="Deepgram (nova-3)" />
+                        <ComboBoxItem Content="Groq Cloud (Free · whisper-large-v3-turbo)" />
+                        <ComboBoxItem Content="ElevenLabs (scribe_v3_live)" />
+                    </ComboBox>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Commit Strategy" VerticalAlignment="Center" Margin="0,0,8,8" />
+                    <ComboBox x:Name="CommitStrategyCombo" Grid.Row="1" Grid.Column="1" Margin="0,0,0,8" Padding="6,4">
+                        <ComboBoxItem Content="turn_prediction" />
+                        <ComboBoxItem Content="vad" />
+                    </ComboBox>
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Translation Provider" VerticalAlignment="Center" Margin="0,0,8,8" />
+                    <ComboBox x:Name="ProviderCombo" Grid.Row="2" Grid.Column="1" Margin="0,0,0,8" Padding="6,4">
+                        <ComboBoxItem Content="Google Fast (Free · ~100ms)" Tag="GoogleFast" />
+                        <ComboBoxItem Content="MyMemory (No Key)" Tag="MyMemory" />
+                        <ComboBoxItem Content="Google Cloud Translation" Tag="GoogleCloud" />
+                        <ComboBoxItem Content="DeepL" Tag="DeepL" />
+                        <ComboBoxItem Content="OpenAI" Tag="OpenAI" />
+                    </ComboBox>
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="OpenAI Model" VerticalAlignment="Center" Margin="0,0,8,8" />
+                    <TextBox x:Name="OpenAiModelBox" Grid.Row="3" Grid.Column="1" Background="#0E1117" Foreground="#F8FAFC" BorderBrush="#334155" Padding="6,4" Margin="0,0,0,8" />
+
+                    <TextBlock Grid.Row="4" Grid.Column="0" Text="MyMemory Email (opt)" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBox x:Name="MyMemoryEmailBox" Grid.Row="4" Grid.Column="1" Background="#0E1117" Foreground="#F8FAFC" BorderBrush="#334155" Padding="6,4" />
+                </Grid>
+            </Border>
+
+            <!-- Overlay & Spending Limit -->
+            <TextBlock Text="OVERLAY &amp; SESSION SPENDING LIMIT" FontSize="11" FontWeight="SemiBold" Foreground="#93C5FD" Margin="0,0,0,6" />
+            <Border Background="#181D27" BorderBrush="#263042" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,14">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="165" />
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="56" />
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Grid.Row="0" Grid.Column="0" Text="Font Size" VerticalAlignment="Center" Margin="0,0,8,8" />
+                    <Slider x:Name="FontSizeSlider" Grid.Row="0" Grid.Column="1" Minimum="12" Maximum="48" TickFrequency="1" IsSnapToTickEnabled="True" VerticalAlignment="Center" Margin="0,0,8,8" />
+                    <TextBlock x:Name="FontSizeVal" Grid.Row="0" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,0,8" />
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Text="Overlay Opacity" VerticalAlignment="Center" Margin="0,0,8,8" />
+                    <Slider x:Name="OpacitySlider" Grid.Row="1" Grid.Column="1" Minimum="0.25" Maximum="1.0" TickFrequency="0.05" IsSnapToTickEnabled="True" VerticalAlignment="Center" Margin="0,0,8,8" />
+                    <TextBlock x:Name="OpacityVal" Grid.Row="1" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,0,8" />
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Text="Session Limit (USD)" VerticalAlignment="Center" Margin="0,0,8,8" />
+                    <TextBox x:Name="SpendLimitBox" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Background="#0E1117" Foreground="#F8FAFC" BorderBrush="#334155" Padding="6,4" Margin="0,0,0,8" />
+
+                    <TextBlock Grid.Row="3" Grid.Column="0" Text="STT Rate (USD/hr)" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBox x:Name="HourlyRateBox" Grid.Row="3" Grid.Column="1" Grid.ColumnSpan="2" Background="#0E1117" Foreground="#F8FAFC" BorderBrush="#334155" Padding="6,4" />
+                </Grid>
+            </Border>
+
+            <DockPanel LastChildFill="False">
+                <Button x:Name="ResetBudgetBtn" Content="Reset Session Spend" Padding="10,6" Background="#1E293B" Foreground="#E2E8F0" BorderBrush="#334155" DockPanel.Dock="Left" Click="OnResetBudgetClick" />
+                <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
+                    <Button Content="Cancel" Width="82" Padding="8,6" Margin="0,0,8,0" Background="#1E293B" Foreground="#E2E8F0" BorderBrush="#334155" Click="OnCancelClick" />
+                    <Button Content="Save" Width="90" Padding="8,6" Background="#2563EB" Foreground="#FFFFFF" BorderThickness="0" FontWeight="SemiBold" Click="OnSaveClick" />
+                </StackPanel>
+            </DockPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Window>

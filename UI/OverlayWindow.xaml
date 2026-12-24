@@ -1,0 +1,98 @@
+<Window x:Class="Dolmetscher.UI.OverlayWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Dolmetscher"
+        Width="820"
+        Height="156"
+        MinWidth="340"
+        MinHeight="96"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        Topmost="True"
+        ShowInTaskbar="False"
+        ShowActivated="False"
+        Focusable="False"
+        ResizeMode="NoResize">
+    <Border x:Name="RootCard"
+            Margin="4"
+            Padding="16,10,16,12"
+            CornerRadius="10"
+            Background="#E60E1116"
+            BorderBrush="#26FFFFFF"
+            BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Explicit transmission / status bar -->
+            <DockPanel Grid.Row="0" Margin="0,0,0,6" LastChildFill="False">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" DockPanel.Dock="Left">
+                    <Ellipse x:Name="StatusDot" Width="8" Height="8" Fill="#94A3B8" Margin="0,0,7,0" VerticalAlignment="Center" />
+                    <TextBlock x:Name="StatusText"
+                               Text="IDLE · NO AUDIO TRANSMITTED"
+                               FontFamily="Segoe UI"
+                               FontSize="11"
+                               FontWeight="SemiBold"
+                               Foreground="#CBD5E1"
+                               VerticalAlignment="Center" />
+                    <Border x:Name="LevelTrack"
+                            Width="46"
+                            Height="4"
+                            CornerRadius="2"
+                            Background="#22FFFFFF"
+                            Margin="10,0,0,0"
+                            VerticalAlignment="Center"
+                            Visibility="Collapsed">
+                        <Border x:Name="LevelFill"
+                                Width="0"
+                                HorizontalAlignment="Left"
+                                CornerRadius="2"
+                                Background="#22C55E" />
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" DockPanel.Dock="Right">
+                    <TextBlock x:Name="UnlockHint"
+                               Text="DRAG TO MOVE · EDGES TO RESIZE"
+                               FontFamily="Segoe UI"
+                               FontSize="10.5"
+                               Foreground="#93C5FD"
+                               Margin="0,0,10,0"
+                               Visibility="Collapsed" />
+                    <TextBlock x:Name="SpendText"
+                               Text="$0.00 / $1.00"
+                               FontFamily="Segoe UI"
+                               FontSize="11"
+                               Foreground="#94A3B8"
+                               VerticalAlignment="Center" />
+                </StackPanel>
+            </DockPanel>
+
+            <!-- German transcript (top) -->
+            <TextBlock x:Name="GermanText"
+                       Grid.Row="1"
+                       Text="Listening to Discord... · Hold Alt to move/resize · Alt+T hide · Alt+S pause"
+                       FontFamily="Segoe UI"
+                       FontSize="20"
+                       Foreground="#94A3B8"
+                       TextWrapping="Wrap"
+                       TextTrimming="CharacterEllipsis"
+                       Margin="0,0,0,4" />
+
+            <!-- Turkish translation (underneath) -->
+            <TextBlock x:Name="TurkishText"
+                       Grid.Row="2"
+                       Text=""
+                       FontFamily="Segoe UI Semibold"
+                       FontSize="22"
+                       Foreground="#FDE68A"
+                       TextWrapping="Wrap"
+                       TextTrimming="CharacterEllipsis"
+                       VerticalAlignment="Top" />
+        </Grid>
+    </Border>
+</Window>

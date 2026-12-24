@@ -1,0 +1,27 @@
+# Secrets and local configuration
+apikey.env
+*.env
+.env
+.env.*
+*.pfx
+*.p12
+
+# Build output
+bin/
+obj/
+publish/
+release-assets/
+*.user
+*.suo
+.vs/
+
+# Local agent/harness state
+.pi/
+.agents/
+.worktrees/
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
